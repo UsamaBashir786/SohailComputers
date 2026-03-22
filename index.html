@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sohail Computer — Sahiwal's Premier Computer Store</title>
+  <meta name="description" content="Sahiwal's most trusted computer and laptop store. Laptops, desktops, accessories, repairs & CCTV. Visit us at More Wala Chowk, Sadman Town." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system','BlinkMacSystemFont','"SF Pro Display"','"SF Pro Text"','"Helvetica Neue"','Arial','sans-serif'],
+          },
+          fontSize: {
+            '2xs': ['11px', { lineHeight: '1.4', letterSpacing: '0.01em' }],
+            'xs':  ['12px', { lineHeight: '1.4' }],
+            'sm':  ['14px', { lineHeight: '1.5' }],
+            'base':['17px', { lineHeight: '1.53', letterSpacing: '-0.01em' }],
+            'lg':  ['19px', { lineHeight: '1.42', letterSpacing: '-0.015em' }],
+            'xl':  ['21px', { lineHeight: '1.38', letterSpacing: '-0.02em' }],
+            '2xl': ['28px', { lineHeight: '1.14', letterSpacing: '-0.025em' }],
+            '3xl': ['36px', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
+            '4xl': ['48px', { lineHeight: '1.05', letterSpacing: '-0.035em' }],
+            '5xl': ['64px', { lineHeight: '1.03', letterSpacing: '-0.04em' }],
+            '6xl': ['80px', { lineHeight: '1.00', letterSpacing: '-0.045em' }],
+          },
+          colors: {
+            apple: {
+              blue:    '#0071e3',
+              bluehov: '#0077ed',
+              green:   '#1d8348',
+              red:     '#ff3b30',
+              yellow:  '#fbbf24',
+              t1:      '#1d1d1f',
+              t2:      '#515154',
+              t3:      '#6e6e73',
+              t4:      '#86868b',
+              t5:      '#aeaeb2',
+              line:    '#d2d2d7',
+              linel:   '#e8e8ed',
+              bg:      '#f5f5f7',
+              bg2:     '#fbfbfd',
+            }
+          },
+          boxShadow: {
+            'card':  '0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04)',
+            'hover': '0 20px 56px rgba(0,0,0,0.11), 0 4px 12px rgba(0,0,0,0.05)',
+            'nav':   '0 1px 0 rgba(0,0,0,0.08)',
+          },
+          backdropBlur: { nav: '20px' },
+          animation: {
+            'marquee':    'marquee 28s linear infinite',
+            'marquee2':   'marquee 22s linear infinite',
+            'float':      'float 3s ease-in-out infinite',
+            'pulse-dot':  'pulseDot 2s ease-in-out infinite',
+            'fade-up':    'fadeUp 0.6s ease both',
+          },
+          keyframes: {
+            marquee:   { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+            float:     { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+            pulseDot:  { '0%,100%': { opacity:'1',transform:'scale(1)' }, '50%': { opacity:'.4',transform:'scale(1.5)' } },
+            fadeUp:    { from: { opacity:'0', transform:'translateY(20px)' }, to: { opacity:'1', transform:'translateY(0)' } },
+          },
+          maxWidth: { '8xl': '1440px', 'content': '980px' },
+          borderRadius: { '4xl': '2rem', '5xl': '2.5rem' },
+          transitionTimingFunction: { 'apple': 'cubic-bezier(0.4,0,0.2,1)' },
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    /* SF Pro system stack baseline */
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f5f5f7; }
+    ::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 9px; }
+
+    /* Nav frosted glass */
+    #nav { background: rgba(255,255,255,0.84); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); transition: background .3s; }
+
+    /* Product card image zoom */
+    .pcard:hover .pcard-img { transform: scale(1.05); }
+    .pcard-img { transition: transform .45s cubic-bezier(.4,0,.2,1); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Wishlist appears on hover */
+    .pcard:hover .wish-btn { opacity: 1; }
+    .wish-btn { opacity: 0; transition: opacity .2s; }
+
+    /* Service card hover */
+    .svc-card { transition: border-color .2s, box-shadow .2s, transform .25s; }
+    .svc-card:hover { border-color: rgba(0,113,227,.25); box-shadow: 0 12px 32px rgba(0,0,0,.08); transform: translateY(-3px); }
+
+    /* Bento card hover */
+    .bento-card { transition: border-color .2s, background .2s, box-shadow .2s; }
+    .bento-card:hover { border-color: rgba(0,113,227,.22); background: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.07); }
+
+    /* FAQ */
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height .4s cubic-bezier(.4,0,.2,1); }
+    .faq-item.open .faq-body { max-height: 240px; }
+    .faq-item.open .faq-icon { background: #0071e3; transform: rotate(45deg); }
+    .faq-item.open .faq-icon i { color: #fff; }
+
+    /* Filter tabs */
+    .ftab.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+
+    /* Mobile menu */
+    #mob-menu { transform: translateX(100%); transition: transform .38s cubic-bezier(.32,.72,0,1); }
+    #mob-menu.open { transform: translateX(0); }
+    #mob-overlay { opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+    #mob-overlay.open { opacity: 1; visibility: visible; }
+
+    /* Inquiry drawer */
+    #inq-drawer { transform: translateY(100%); transition: transform .4s cubic-bezier(.32,.72,0,1); }
+    #inq-drawer.open { transform: translateY(0); }
+    #inq-overlay { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+    #inq-overlay.open { opacity: 1; visibility: visible; }
+
+    /* BTT */
+    #btt { opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .3s; pointer-events: none; }
+    #btt.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* Toast */
+    #toast { opacity: 0; transform: translateX(-50%) translateY(14px); transition: opacity .3s, transform .3s; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Confetti */
+    .cp { position: fixed; top: -12px; pointer-events: none; z-index: 99999; border-radius: 2px; animation: cpFall linear forwards; }
+    @keyframes cpFall { 0%{opacity:1;transform:translateY(0) rotate(0deg)} 100%{opacity:0;transform:translateY(105vh) rotate(720deg)} }
+
+    /* Hero animations */
+    .h-chip  { animation: fadeUp .5s ease both; }
+    .h-eye   { animation: fadeUp .55s .08s ease both; }
+    .h-h1    { animation: fadeUp .6s .14s ease both; }
+    .h-sub   { animation: fadeUp .6s .20s ease both; }
+    .h-btns  { animation: fadeUp .6s .26s ease both; }
+    .h-stats { animation: fadeUp .65s .34s ease both; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Section responsive clamp */
+    .sec-title { font-size: clamp(28px,5vw,52px); letter-spacing: -0.03em; line-height: 1.07; }
+    .hero-title { font-size: clamp(48px,9vw,88px); letter-spacing: -0.045em; line-height: 1.02; }
+
+    @media (max-width: 768px) {
+      .desk-only { display: none; }
+      .hide-mob  { display: none; }
+    }
+    @media (min-width: 769px) {
+      .mob-only { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-white text-apple-t1 font-sans overflow-x-hidden">
+
+  <!-- ── TOAST ─────────────────────────────────────────────────── -->
+  <div id="toast" class="fixed bottom-8 left-1/2 z-[99999] bg-apple-t1 text-white text-sm font-medium px-5 py-3 rounded-2xl flex items-center gap-2.5 shadow-hover whitespace-nowrap">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <!-- ── BTT ───────────────────────────────────────────────────── -->
+  <button id="btt" onclick="scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-8 right-6 z-[9000] w-11 h-11 rounded-full bg-white/90 border border-apple-linel shadow-card backdrop-blur-nav flex items-center justify-center text-apple-t3 hover:text-apple-blue transition-colors">
+    <i data-lucide="chevron-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- ── WA FLOAT ──────────────────────────────────────────────── -->
+  <a href="https://wa.me/923022694820" target="_blank" onclick="confetti(event)"
+    class="fixed bottom-[88px] right-6 z-[9001] w-13 h-13 rounded-full flex items-center justify-center shadow-hover transition-transform hover:scale-110"
+    style="width:52px;height:52px;background:#25d366;box-shadow:0 4px 20px rgba(37,211,102,.4)">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ── INQUIRY DRAWER ─────────────────────────────────────────── -->
+  <div id="inq-overlay" class="fixed inset-0 z-[8980] bg-black/45 backdrop-blur-sm" onclick="closeInq()"></div>
+  <aside id="inq-drawer" class="fixed bottom-0 inset-x-0 z-[8981] bg-white rounded-t-3xl px-6 pb-10 pt-3 max-w-lg mx-auto shadow-hover">
+    <div class="w-10 h-1 rounded-full bg-apple-linel mx-auto mb-5"></div>
+    <div class="flex items-start justify-between mb-2">
+      <div>
+        <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-1">Quick Inquiry</p>
+        <h3 id="inq-name" class="text-2xl font-bold tracking-tight text-apple-t1">Product</h3>
+      </div>
+      <button onclick="closeInq()" class="w-8 h-8 rounded-full bg-apple-bg flex items-center justify-center text-apple-t3">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <p class="text-sm text-apple-t3 mb-4">We reply within minutes on WhatsApp.</p>
+    <div id="inq-specs" class="flex flex-wrap gap-1.5 mb-6"></div>
+    <div class="flex gap-3">
+      <a id="inq-wa" href="#" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-apple-blue hover:bg-apple-bluehov text-white text-base font-semibold py-3.5 rounded-2xl transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="tel:03022694820" class="flex items-center gap-2 border border-apple-linel text-apple-t1 text-sm font-semibold px-5 py-3.5 rounded-2xl hover:border-apple-blue hover:text-apple-blue transition-colors">
+        <i data-lucide="phone" class="w-4 h-4"></i> Call
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── MOB MENU OVERLAY ───────────────────────────────────────── -->
+  <div id="mob-overlay" class="fixed inset-0 z-[8990] bg-black/50 backdrop-blur-sm" onclick="closeMob()"></div>
+  <aside id="mob-menu" class="fixed top-0 right-0 bottom-0 z-[8991] w-[min(300px,86vw)] bg-white flex flex-col shadow-hover">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-apple-linel">
+      <span class="text-base font-bold tracking-tight">Sohail Computer</span>
+      <button onclick="closeMob()" class="w-8 h-8 rounded-full bg-apple-bg flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <nav class="flex-1 px-3 py-3 flex flex-col gap-1 overflow-y-auto">
+      <a href="#products"  onclick="closeMob()" class="flex items-center gap-3 px-3 py-3.5 rounded-xl text-base font-semibold text-apple-t1 hover:bg-apple-bg transition-colors"><i data-lucide="laptop-2" class="w-5 h-5 text-apple-blue"></i>Products</a>
+      <a href="#services"  onclick="closeMob()" class="flex items-center gap-3 px-3 py-3.5 rounded-xl text-base font-semibold text-apple-t1 hover:bg-apple-bg transition-colors"><i data-lucide="wrench" class="w-5 h-5 text-apple-blue"></i>Services</a>
+      <a href="#why-us"    onclick="closeMob()" class="flex items-center gap-3 px-3 py-3.5 rounded-xl text-base font-semibold text-apple-t1 hover:bg-apple-bg transition-colors"><i data-lucide="shield-check" class="w-5 h-5 text-apple-blue"></i>Why Us</a>
+      <a href="#reviews"   onclick="closeMob()" class="flex items-center gap-3 px-3 py-3.5 rounded-xl text-base font-semibold text-apple-t1 hover:bg-apple-bg transition-colors"><i data-lucide="star" class="w-5 h-5 text-apple-blue"></i>Reviews</a>
+      <a href="#contact"   onclick="closeMob()" class="flex items-center gap-3 px-3 py-3.5 rounded-xl text-base font-semibold text-apple-t1 hover:bg-apple-bg transition-colors"><i data-lucide="map-pin" class="w-5 h-5 text-apple-blue"></i>Contact</a>
+    </nav>
+    <div class="p-5 border-t border-apple-linel flex flex-col gap-3">
+      <a href="https://wa.me/923022694820" onclick="closeMob();confetti(event)" target="_blank" class="flex items-center justify-center gap-2 bg-apple-blue text-white text-base font-semibold py-3 rounded-2xl">
+        <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Us
+      </a>
+      <a href="tel:03022694820" onclick="closeMob()" class="flex items-center justify-center gap-2 text-apple-t3 text-sm font-semibold py-2.5 rounded-xl bg-apple-bg">
+        <i data-lucide="phone" class="w-4 h-4"></i> 0302 2694820
+      </a>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════════════════ -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-[8000] border-b border-black/[0.08]">
+    <div class="max-w-content mx-auto px-5 h-[52px] flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 text-base font-bold tracking-tight text-apple-t1 no-underline">
+        <span class="w-2 h-2 rounded-full bg-apple-blue animate-pulse-dot inline-block"></span>
+        Sohail Computer
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="desk-only flex items-center">
+        <a href="#products" class="px-3.5 h-[52px] flex items-center text-sm text-apple-t3 hover:text-apple-t1 transition-colors">Products</a>
+        <a href="#services" class="px-3.5 h-[52px] flex items-center text-sm text-apple-t3 hover:text-apple-t1 transition-colors">Services</a>
+        <a href="#why-us"   class="px-3.5 h-[52px] flex items-center text-sm text-apple-t3 hover:text-apple-t1 transition-colors">Why Us</a>
+        <a href="#reviews"  class="px-3.5 h-[52px] flex items-center text-sm text-apple-t3 hover:text-apple-t1 transition-colors">Reviews</a>
+        <a href="#contact"  class="px-3.5 h-[52px] flex items-center text-sm text-apple-t3 hover:text-apple-t1 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <a href="tel:03022694820" class="desk-only text-xs font-semibold bg-apple-blue hover:bg-apple-bluehov text-white px-4 py-1.5 rounded-full transition-colors">0302 2694820</a>
+        <button onclick="toggleMob()" id="hamburger" class="mob-only flex flex-col gap-[5px] p-1.5 rounded-lg hover:bg-apple-bg transition-colors">
+          <span class="block w-5 h-[1.5px] bg-apple-t3 rounded transition-all"></span>
+          <span class="block w-5 h-[1.5px] bg-apple-t3 rounded transition-all"></span>
+          <span class="block w-5 h-[1.5px] bg-apple-t3 rounded transition-all"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ════════════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════════ -->
+  <section class="min-h-screen flex flex-col items-center justify-center text-center pt-[52px] pb-20 px-5 bg-apple-bg2 relative overflow-hidden">
+
+    <!-- Subtle BG gradient -->
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,113,227,.07) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 85% 100%,rgba(0,113,227,.04) 0%,transparent 55%)"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto">
+
+      <!-- Availability chip -->
+      <div class="h-chip inline-flex items-center gap-2 bg-white border border-apple-linel rounded-full px-3.5 py-1.5 text-2xs font-semibold text-apple-t3 tracking-widest uppercase mb-6 shadow-card">
+        <span class="w-[7px] h-[7px] rounded-full bg-emerald-500 animate-pulse-dot inline-block" style="box-shadow:0 0 0 3px rgba(16,185,129,.15)"></span>
+        Open Today · More Wala Chowk, Sahiwal
+      </div>
+
+      <!-- Eyebrow -->
+      <p class="h-eye text-base font-semibold text-apple-blue mb-2 tracking-tight">Sohail Computer Sahiwal</p>
+
+      <!-- H1 -->
+      <h1 class="h-h1 hero-title font-bold text-apple-t1 mb-5">
+        Your One-Stop<br/><span class="text-apple-blue">IT Solutions</span><br/>Provider.
+      </h1>
+
+      <!-- Subtext -->
+      <p class="h-sub text-lg font-light text-apple-t3 max-w-xl mx-auto leading-relaxed mb-10">
+        Laptops, desktops, accessories, repairs &amp; CCTV in Sahiwal. Corporate-grade hardware, fresh imports, and expert service — all under one roof.
+      </p>
+
+      <!-- CTAs -->
+      <div class="h-btns flex flex-wrap items-center justify-center gap-3 mb-12">
+        <a href="#products" class="inline-flex items-center gap-2 bg-apple-blue hover:bg-apple-bluehov text-white text-base font-semibold px-7 py-3.5 rounded-full transition-colors shadow-card">
+          <i data-lucide="laptop-2" class="w-[17px] h-[17px]"></i> Browse Products
+        </a>
+        <a href="tel:03022694820" class="inline-flex items-center gap-2 bg-white hover:bg-apple-bg border border-apple-linel text-apple-t1 text-base font-semibold px-7 py-3.5 rounded-full transition-colors shadow-card">
+          <i data-lucide="phone" class="w-[17px] h-[17px]"></i> 0302 2694820
+        </a>
+        <a href="https://wa.me/923022694820" target="_blank" onclick="confetti(event)" class="inline-flex items-center gap-1.5 text-apple-blue text-base font-semibold transition-[gap] hover:gap-3">
+          WhatsApp Us <i data-lucide="chevron-right" class="w-[14px] h-[14px]"></i>
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="h-stats grid grid-cols-4 divide-x divide-apple-linel border border-apple-linel rounded-3xl bg-white shadow-card overflow-hidden max-w-2xl mx-auto">
+        <div class="px-4 py-5 text-center">
+          <div class="text-3xl font-bold text-apple-t1 mb-1">4.8<span class="text-apple-yellow text-xl">★</span></div>
+          <div class="text-2xs text-apple-t4 font-medium">Google Rating</div>
+        </div>
+        <div class="px-4 py-5 text-center">
+          <div class="text-3xl font-bold text-apple-t1 mb-1">108<span class="text-apple-blue text-xl font-semibold">+</span></div>
+          <div class="text-2xs text-apple-t4 font-medium">Reviews</div>
+        </div>
+        <div class="px-4 py-5 text-center">
+          <div class="text-3xl font-bold text-apple-t1 mb-1">10<span class="text-apple-blue text-xl font-semibold">yr</span></div>
+          <div class="text-2xs text-apple-t4 font-medium">In Business</div>
+        </div>
+        <div class="px-4 py-5 text-center">
+          <div class="text-3xl font-bold text-apple-t1 mb-1" style="font-size:clamp(14px,2.5vw,24px);line-height:1.2">10am–8pm</div>
+          <div class="text-2xs text-apple-t4 font-medium">Open Daily</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       MARQUEE TRUST BAR
+  ════════════════════════════════════════════════════════════ -->
+  <div class="bg-apple-blue py-3.5 overflow-hidden">
+    <div id="mq-track" class="flex gap-12 whitespace-nowrap animate-marquee2 w-max"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SERVICES
+  ════════════════════════════════════════════════════════════ -->
+  <section id="services" class="py-24 px-5 bg-white border-b border-apple-linel">
+    <div class="max-w-content mx-auto">
+      <div class="reveal mb-14">
+        <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-2">What We Do</p>
+        <h2 class="sec-title font-bold text-apple-t1">Everything you need.</h2>
+        <p class="text-lg font-light text-apple-t3 mt-3 max-w-md leading-relaxed">A complete IT store for individuals, businesses, schools &amp; offices in Sahiwal.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <article class="svc-card bg-apple-bg border border-apple-linel rounded-3xl p-8 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-6">
+            <i data-lucide="laptop-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">Laptops</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">Used &amp; fresh-import A-grade laptops. HP EliteBook, Dell Latitude, ThinkPad, MacBook — all brands, tested &amp; verified.</p>
+        </article>
+
+        <article class="svc-card bg-apple-bg border border-apple-linel rounded-3xl p-8 reveal" style="transition-delay:.07s">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-6">
+            <i data-lucide="monitor-dot" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">Desktop PCs</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">Dell OptiPlex, HP ProDesk &amp; custom builds for schools, banks, and offices. Bulk pricing available.</p>
+        </article>
+
+        <article class="svc-card bg-apple-bg border border-apple-linel rounded-3xl p-8 reveal" style="transition-delay:.14s">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-6">
+            <i data-lucide="wrench" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">Repairs</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">LCD replacement, motherboard repair, RAM &amp; SSD upgrades, OS install, virus removal — same day service.</p>
+        </article>
+
+        <article class="svc-card bg-apple-bg border border-apple-linel rounded-3xl p-8 reveal" style="transition-delay:.07s">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-6">
+            <i data-lucide="camera" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">CCTV Systems</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">Complete CCTV installation and DVR/NVR systems for homes, shops &amp; offices. Supply &amp; installation both.</p>
+        </article>
+
+        <article class="svc-card bg-apple-bg border border-apple-linel rounded-3xl p-8 reveal" style="transition-delay:.14s">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-6">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">RAM &amp; Storage</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">DDR3, DDR4 · 4GB–32GB. NVMe SSD, SATA SSD, HDD — all capacities. Upgrade service included free.</p>
+        </article>
+
+        <article class="svc-card bg-apple-bg border border-apple-linel rounded-3xl p-8 reveal" style="transition-delay:.21s">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-6">
+            <i data-lucide="package" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">Accessories</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">Chargers, keyboards, mice, monitors, bags, webcams &amp; more — original branded accessories at competitive prices.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PRODUCTS
+  ════════════════════════════════════════════════════════════ -->
+  <section id="products" class="py-24 px-5 bg-apple-bg border-b border-apple-linel">
+    <div class="max-w-[1100px] mx-auto">
+
+      <!-- Header -->
+      <div class="reveal flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-2">Our Inventory</p>
+          <h2 class="sec-title font-bold text-apple-t1">Featured Products.</h2>
+          <p class="text-base font-light text-apple-t3 mt-2">A-grade condition. Tested &amp; verified. Competitive prices.</p>
+        </div>
+        <a href="https://wa.me/923022694820?text=I want to see full stock" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-semibold text-apple-blue hover:gap-3 transition-[gap]">
+          Full Stock on WhatsApp <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Filter + Search -->
+      <div class="reveal flex flex-wrap items-center gap-3 mb-8" style="transition-delay:.06s">
+        <div class="flex flex-wrap gap-2" id="filterBar">
+          <button class="ftab on text-xs font-semibold px-4 py-2 rounded-full border border-apple-linel bg-white text-apple-t3 transition-all cursor-pointer" onclick="setFilter('all',this)">All</button>
+          <button class="ftab text-xs font-semibold px-4 py-2 rounded-full border border-apple-linel bg-white text-apple-t3 transition-all cursor-pointer" onclick="setFilter('hp',this)">HP</button>
+          <button class="ftab text-xs font-semibold px-4 py-2 rounded-full border border-apple-linel bg-white text-apple-t3 transition-all cursor-pointer" onclick="setFilter('dell',this)">Dell</button>
+          <button class="ftab text-xs font-semibold px-4 py-2 rounded-full border border-apple-linel bg-white text-apple-t3 transition-all cursor-pointer" onclick="setFilter('lenovo',this)">Lenovo</button>
+          <button class="ftab text-xs font-semibold px-4 py-2 rounded-full border border-apple-linel bg-white text-apple-t3 transition-all cursor-pointer" onclick="setFilter('apple',this)">Apple</button>
+          <button class="ftab text-xs font-semibold px-4 py-2 rounded-full border border-apple-linel bg-white text-apple-t3 transition-all cursor-pointer" onclick="setFilter('gaming',this)">Gaming</button>
+          <button class="ftab text-xs font-semibold px-4 py-2 rounded-full border border-apple-linel bg-white text-apple-t3 transition-all cursor-pointer" onclick="setFilter('sale',this)">On Sale</button>
+        </div>
+        <div class="ml-auto flex items-center gap-2 bg-white border border-apple-linel rounded-xl px-3.5 py-2 focus-within:border-apple-blue focus-within:ring-2 focus-within:ring-blue-100 transition-all" style="min-width:220px">
+          <i data-lucide="search" class="w-4 h-4 text-apple-t5 flex-shrink-0"></i>
+          <input id="srch" type="text" placeholder="Search laptops…" oninput="renderProds()" class="text-sm text-apple-t1 placeholder-apple-t5 outline-none border-none bg-transparent flex-1 min-w-0" />
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div id="pGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+      <!-- Load more -->
+      <div id="pMore" class="text-center mt-12">
+        <button onclick="loadMore()" class="inline-flex items-center gap-2 bg-white border border-apple-linel text-apple-t1 text-sm font-semibold px-7 py-3 rounded-full hover:border-apple-t3 transition-colors shadow-card">
+          Load More <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       WHY US — BENTO
+  ════════════════════════════════════════════════════════════ -->
+  <section id="why-us" class="py-24 px-5 bg-white border-b border-apple-linel">
+    <div class="max-w-content mx-auto">
+
+      <div class="reveal text-center mb-14">
+        <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-2">Why Choose Us</p>
+        <h2 class="sec-title font-bold text-apple-t1">Sahiwal's most<br/>trusted IT store.</h2>
+        <p class="text-lg font-light text-apple-t3 mt-3 max-w-sm mx-auto leading-relaxed">108+ customers gave us 4.8★ — here's why they keep coming back.</p>
+      </div>
+
+      <!-- Bento grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 reveal" style="transition-delay:.1s">
+
+        <div class="bento-card md:col-span-4 bg-apple-bg border border-apple-linel rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-5"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">Warranty Included</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">Every laptop and desktop comes with a warranty. We stand behind every machine we sell — no excuses.</p>
+        </div>
+
+        <div class="bento-card md:col-span-4 bg-apple-bg border border-apple-linel rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-5"><i data-lucide="clock" class="w-5 h-5"></i></div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">After-Sale Support</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">Free after-sale support on every purchase. OS install, driver setup, software — we help you get started right.</p>
+        </div>
+
+        <div class="bento-card md:col-span-4 bg-apple-bg border border-apple-linel rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-5"><i data-lucide="tag" class="w-5 h-5"></i></div>
+          <h3 class="text-xl font-bold text-apple-t1 mb-2">Transparent Pricing</h3>
+          <p class="text-sm text-apple-t3 leading-relaxed">All prices listed upfront. No hidden charges, no last-minute surprises. What you see is what you pay.</p>
+        </div>
+
+        <div class="bento-card md:col-span-6 bg-apple-bg border border-apple-linel rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-5"><i data-lucide="award" class="w-5 h-5"></i></div>
+            <h3 class="text-xl font-bold text-apple-t1 mb-2">A-Grade Quality Only</h3>
+            <p class="text-sm text-apple-t3 leading-relaxed">We only stock A-grade condition laptops and desktops — sourced from fresh imports. Every unit is tested and verified before sale. No compromises.</p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-apple-linel flex items-baseline gap-3">
+            <span class="text-5xl font-bold text-apple-t1 tracking-tight">4.8<span class="text-apple-yellow">★</span></span>
+            <span class="text-sm text-apple-t4">on Google · 108 reviews</span>
+          </div>
+        </div>
+
+        <div class="bento-card md:col-span-6 bg-apple-bg border border-apple-linel rounded-3xl p-8">
+          <div class="grid grid-cols-2 gap-5 h-full">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-5"><i data-lucide="globe" class="w-5 h-5"></i></div>
+              <h3 class="text-lg font-bold text-apple-t1 mb-1.5">Fresh Imports</h3>
+              <p class="text-sm text-apple-t3 leading-relaxed">Sourced from international markets. Not locally used, not repaired to cover damage.</p>
+            </div>
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 flex items-center justify-center text-apple-blue mb-5"><i data-lucide="users" class="w-5 h-5"></i></div>
+              <h3 class="text-lg font-bold text-apple-t1 mb-1.5">Bulk Orders</h3>
+              <p class="text-sm text-apple-t3 leading-relaxed">Schools, banks &amp; offices get special bulk pricing with delivery and setup support.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       HOW TO ORDER
+  ════════════════════════════════════════════════════════════ -->
+  <section class="py-24 px-5 bg-apple-bg border-b border-apple-linel">
+    <div class="max-w-content mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-2">Simple Process</p>
+        <h2 class="sec-title font-bold text-apple-t1">Order in 3 steps.</h2>
+        <p class="text-base font-light text-apple-t3 mt-3">No forms. No hassle. Just WhatsApp.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0 max-w-2xl mx-auto reveal" style="transition-delay:.1s">
+        <div class="text-center px-7 relative">
+          <div class="hidden md:block absolute top-7 left-[calc(50%+36px)] right-0 h-[1px]" style="background:repeating-linear-gradient(90deg,#d2d2d7 0,#d2d2d7 6px,transparent 6px,transparent 14px)"></div>
+          <div class="w-14 h-14 rounded-2xl bg-white border border-apple-linel flex items-center justify-center mx-auto mb-5 shadow-card">
+            <i data-lucide="search" class="w-6 h-6 text-apple-t4"></i>
+          </div>
+          <h4 class="text-lg font-bold text-apple-t1 mb-2">Browse &amp; Pick</h4>
+          <p class="text-sm text-apple-t3 leading-relaxed">Choose from our A-grade laptop and desktop collection. All specs verified.</p>
+        </div>
+        <div class="text-center px-7 relative mt-10 md:mt-0">
+          <div class="hidden md:block absolute top-7 left-[calc(50%+36px)] right-0 h-[1px]" style="background:repeating-linear-gradient(90deg,#d2d2d7 0,#d2d2d7 6px,transparent 6px,transparent 14px)"></div>
+          <div class="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto mb-5 shadow-card">
+            <i data-lucide="message-circle" class="w-6 h-6 text-apple-blue"></i>
+          </div>
+          <h4 class="text-lg font-bold text-apple-t1 mb-2">WhatsApp Us</h4>
+          <p class="text-sm text-apple-t3 leading-relaxed">Tap Inquire. We confirm specs, availability, and give you the best price — instantly.</p>
+        </div>
+        <div class="text-center px-7 mt-10 md:mt-0">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mx-auto mb-5 shadow-card">
+            <i data-lucide="package-check" class="w-6 h-6 text-emerald-600"></i>
+          </div>
+          <h4 class="text-lg font-bold text-apple-t1 mb-2">Pick Up or Deliver</h4>
+          <p class="text-sm text-apple-t3 leading-relaxed">Visit our shop at More Wala Chowk or get delivery. Same-day pickup available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       REVIEWS
+  ════════════════════════════════════════════════════════════ -->
+  <section id="reviews" class="py-24 px-5 bg-white border-b border-apple-linel">
+    <div class="max-w-content mx-auto">
+      <div class="reveal mb-12">
+        <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-2">Customer Reviews</p>
+        <h2 class="sec-title font-bold text-apple-t1 mb-3">4.8 out of 5.</h2>
+        <div class="flex items-baseline gap-4">
+          <span class="text-6xl font-bold tracking-tight text-apple-t1">4.8</span>
+          <div>
+            <div class="flex gap-0.5 text-apple-yellow text-lg">★★★★★</div>
+            <p class="text-sm text-apple-t4 mt-1">108 verified reviews on Google</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <article class="bg-apple-bg border border-apple-linel rounded-3xl p-7 reveal shadow-card">
+          <div class="flex gap-0.5 text-apple-yellow text-sm mb-4">★★★★★</div>
+          <p class="text-sm text-apple-t3 leading-relaxed italic mb-6">"Excellent dealer. High end laptops with A grade condition at competitive prices. Machines are top notch. Highly recommended for gaming &amp; performance laptops."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">M</div>
+            <div>
+              <p class="text-sm font-semibold text-apple-t1">Muhammad Ali</p>
+              <p class="text-2xs text-apple-t4 mt-0.5">Sahiwal</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-apple-bg border border-apple-linel rounded-3xl p-7 reveal shadow-card" style="transition-delay:.08s">
+          <div class="flex gap-0.5 text-apple-yellow text-sm mb-4">★★★★★</div>
+          <p class="text-sm text-apple-t3 leading-relaxed italic mb-6">"I highly recommend this shop to anyone in need of a new computer or laptop. They truly go above and beyond to provide top-notch service and products."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-blue-500 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">A</div>
+            <div>
+              <p class="text-sm font-semibold text-apple-t1">Ahmad Hassan</p>
+              <p class="text-2xs text-apple-t4 mt-0.5">Sadman Town, Sahiwal</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-apple-bg border border-apple-linel rounded-3xl p-7 reveal shadow-card" style="transition-delay:.16s">
+          <div class="flex gap-0.5 text-apple-yellow text-sm mb-4">★★★★★</div>
+          <p class="text-sm text-apple-t3 leading-relaxed italic mb-6">"Amazing after-sales support. They are always ready to serve with the best available options. Great experience every time. Reasonable prices with A+ grade machines."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">Z</div>
+            <div>
+              <p class="text-sm font-semibold text-apple-t1">Zainab Iqbal</p>
+              <p class="text-2xs text-apple-t4 mt-0.5">Sahiwal</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FAQ
+  ════════════════════════════════════════════════════════════ -->
+  <section class="py-24 px-5 bg-apple-bg border-b border-apple-linel">
+    <div class="max-w-[680px] mx-auto">
+      <div class="reveal text-center mb-12">
+        <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-2">FAQ</p>
+        <h2 class="sec-title font-bold text-apple-t1">Frequently Asked.</h2>
+      </div>
+      <div class="bg-white border border-apple-linel rounded-3xl overflow-hidden reveal shadow-card" style="transition-delay:.08s">
+
+        <div class="faq-item border-b border-apple-linel">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-apple-bg/50 transition-colors">
+            <span class="text-base font-semibold text-apple-t1">Do you sell new or used laptops?</span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-apple-bg flex items-center justify-center flex-shrink-0 transition-all"><i data-lucide="plus" class="w-3.5 h-3.5 text-apple-t3"></i></span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-5 text-sm text-apple-t3 leading-relaxed">We deal primarily in A-grade used (refurbished) laptops and desktops sourced from fresh imports. All machines are tested, cleaned and verified before sale. We also carry some new accessories and components.</p></div>
+        </div>
+
+        <div class="faq-item border-b border-apple-linel">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-apple-bg/50 transition-colors">
+            <span class="text-base font-semibold text-apple-t1">Do you offer warranty?</span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-apple-bg flex items-center justify-center flex-shrink-0 transition-all"><i data-lucide="plus" class="w-3.5 h-3.5 text-apple-t3"></i></span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-5 text-sm text-apple-t3 leading-relaxed">Yes, all our laptops and desktops come with a warranty. Hardware faults within the warranty period are repaired or replaced at no cost. Contact us directly for warranty claims.</p></div>
+        </div>
+
+        <div class="faq-item border-b border-apple-linel">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-apple-bg/50 transition-colors">
+            <span class="text-base font-semibold text-apple-t1">Can you do bulk orders for schools or offices?</span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-apple-bg flex items-center justify-center flex-shrink-0 transition-all"><i data-lucide="plus" class="w-3.5 h-3.5 text-apple-t3"></i></span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-5 text-sm text-apple-t3 leading-relaxed">Absolutely. We offer special bulk pricing for schools, banks, and corporate offices. We can also provide formal quotations for procurement departments. WhatsApp us with your requirements.</p></div>
+        </div>
+
+        <div class="faq-item border-b border-apple-linel">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-apple-bg/50 transition-colors">
+            <span class="text-base font-semibold text-apple-t1">Do you install CCTV cameras?</span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-apple-bg flex items-center justify-center flex-shrink-0 transition-all"><i data-lucide="plus" class="w-3.5 h-3.5 text-apple-t3"></i></span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-5 text-sm text-apple-t3 leading-relaxed">Yes! We supply and install complete CCTV systems for homes, shops, and offices. DVR/NVR systems, IP cameras, and remote monitoring setup — contact us for a quote.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-apple-bg/50 transition-colors">
+            <span class="text-base font-semibold text-apple-t1">What are your shop hours?</span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-apple-bg flex items-center justify-center flex-shrink-0 transition-all"><i data-lucide="plus" class="w-3.5 h-3.5 text-apple-t3"></i></span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-5 text-sm text-apple-t3 leading-relaxed">We're open Monday through Saturday, 10:00 AM to 8:00 PM. Visit us at Syed Plaza, More Wala Chowk, Sadman Town, Sahiwal — or call ahead on 0302 2694820.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CONTACT / CTA
+  ════════════════════════════════════════════════════════════ -->
+  <section id="contact" class="py-24 px-5 bg-white border-b border-apple-linel">
+    <div class="max-w-content mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+      <div class="reveal">
+        <p class="text-2xs font-semibold tracking-widest uppercase text-apple-blue mb-2">Visit Our Shop</p>
+        <h2 class="sec-title font-bold text-apple-t1 mb-4">Come see us<br/>in Sahiwal.</h2>
+        <p class="text-base font-light text-apple-t3 leading-relaxed mb-8">Open Monday–Saturday, 10am–8pm. Walk in, browse our full stock, and take home a laptop same day.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="tel:03022694820" class="inline-flex items-center gap-2 bg-apple-blue hover:bg-apple-bluehov text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors shadow-card">
+            <i data-lucide="phone" class="w-4 h-4"></i> Call 0302 2694820
+          </a>
+          <a href="https://wa.me/923022694820" target="_blank" onclick="confetti(event)" class="inline-flex items-center gap-2 bg-white border border-apple-linel text-emerald-600 text-sm font-semibold px-6 py-3 rounded-full hover:border-emerald-300 transition-colors shadow-card">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal flex flex-col gap-3" style="transition-delay:.12s">
+
+        <div class="flex items-start gap-4 bg-apple-bg border border-apple-linel rounded-2xl px-5 py-4 hover:border-blue-200 transition-colors">
+          <div class="w-10 h-10 min-w-[40px] rounded-xl bg-blue-50 flex items-center justify-center text-apple-blue"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+          <div>
+            <p class="text-sm font-bold text-apple-t1 mb-0.5">Address</p>
+            <p class="text-sm text-apple-t3">Syed Plaza, More Wala Chowk, Sadman Town, Sahiwal 57000</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-apple-bg border border-apple-linel rounded-2xl px-5 py-4 hover:border-blue-200 transition-colors">
+          <div class="w-10 h-10 min-w-[40px] rounded-xl bg-blue-50 flex items-center justify-center text-apple-blue"><i data-lucide="clock" class="w-4 h-4"></i></div>
+          <div>
+            <p class="text-sm font-bold text-apple-t1 mb-0.5">Opening Hours</p>
+            <p class="text-sm text-apple-t3">Monday – Saturday · 10:00 AM – 8:00 PM</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-apple-bg border border-apple-linel rounded-2xl px-5 py-4 hover:border-blue-200 transition-colors">
+          <div class="w-10 h-10 min-w-[40px] rounded-xl bg-blue-50 flex items-center justify-center text-apple-blue"><i data-lucide="phone" class="w-4 h-4"></i></div>
+          <div>
+            <p class="text-sm font-bold text-apple-t1 mb-0.5">Phone</p>
+            <p class="text-sm text-apple-t3">0302 2694820</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-apple-bg border border-apple-linel rounded-2xl px-5 py-4 hover:border-blue-200 transition-colors">
+          <div class="w-10 h-10 min-w-[40px] rounded-xl bg-blue-50 flex items-center justify-center text-apple-blue"><i data-lucide="star" class="w-4 h-4"></i></div>
+          <div>
+            <p class="text-sm font-bold text-apple-t1 mb-0.5">Google Rating</p>
+            <p class="text-sm text-apple-t3">4.8★ · 108 Reviews · Areas served: Sahiwal</p>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="rounded-2xl overflow-hidden border border-apple-linel h-44 bg-apple-bg relative flex items-center justify-center">
+          <div class="absolute inset-0 opacity-50" style="background-image:repeating-linear-gradient(0deg,#e8e8ed 0,#e8e8ed 1px,transparent 1px,transparent 44px),repeating-linear-gradient(90deg,#e8e8ed 0,#e8e8ed 1px,transparent 1px,transparent 44px)"></div>
+          <div class="relative z-10 flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-full bg-apple-blue flex items-center justify-center text-white shadow-hover animate-float" style="box-shadow:0 0 0 12px rgba(0,113,227,.12),0 0 0 24px rgba(0,113,227,.06)">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs text-apple-t3 bg-white px-3 py-1 rounded-full border border-apple-linel shadow-card">More Wala Chowk, Sahiwal</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════════ -->
+  <footer class="bg-apple-bg border-t border-apple-linel">
+    <div class="max-w-content mx-auto px-5 py-14 grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-apple-linel">
+
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 text-base font-bold text-apple-t1 mb-3">
+          <span class="w-2 h-2 rounded-full bg-apple-blue inline-block"></span>
+          Sohail Computer
+        </div>
+        <p class="text-sm text-apple-t4 leading-relaxed max-w-xs mb-5">Sahiwal's most trusted computer store. Laptops, desktops, repairs, CCTV &amp; accessories — one-stop IT solutions since 2014.</p>
+        <div class="flex gap-2">
+          <a href="https://wa.me/923022694820" target="_blank" class="w-9 h-9 rounded-xl bg-white border border-apple-linel flex items-center justify-center text-apple-t4 hover:text-apple-blue hover:border-blue-200 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+          <a href="tel:03022694820" class="w-9 h-9 rounded-xl bg-white border border-apple-linel flex items-center justify-center text-apple-t4 hover:text-apple-blue hover:border-blue-200 transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold tracking-widest uppercase text-apple-t1 mb-4">Shop</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#products" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">All Products</a></li>
+          <li><a href="#products" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Laptops</a></li>
+          <li><a href="#products" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Desktop PCs</a></li>
+          <li><a href="#products" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Accessories</a></li>
+          <li><a href="#products" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">RAM &amp; Storage</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold tracking-widest uppercase text-apple-t1 mb-4">Info</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#services" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Services</a></li>
+          <li><a href="#why-us"  class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Why Choose Us</a></li>
+          <li><a href="#reviews" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Reviews</a></li>
+          <li><a href="#contact" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Store Hours</a></li>
+          <li><a href="tel:03022694820" class="text-sm text-apple-t3 hover:text-apple-blue transition-colors">Call Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="max-w-content mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs text-apple-t5">© 2025 Sohail Computer Sahiwal. All rights reserved.</p>
+      <div class="flex items-center gap-1.5 text-xs text-apple-t4">
+        <span class="text-apple-yellow">★★★★★</span>
+        <span>4.8 · 108 reviews on Google</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════════════
+       JAVASCRIPT — Arrow functions only, minimal
+  ════════════════════════════════════════════════════════════ -->
+  <script>
+  // ── PRODUCTS DATA ─────────────────────────────────────────────
+  const PRODS = [
+    { id:1,  brand:'HP',     name:'EliteBook 845 G8',           sub:'Ryzen 5 5650u · 11th Gen',    specs:['Ryzen 5 5650u','11th Gen','8GB DDR4','256GB SSD'],   price:75000, old:85000,  tags:['hp','sale'],    badge:'sale',        img:'https://alwajidlaptops.com/wp-content/uploads/2025/02/1-845-g7-324x324.jpg' },
+    { id:2,  brand:'HP',     name:'Pavilion 15 Gaming',         sub:'GTX 1650 · 144Hz Display',    specs:['Core i5','GTX 1650 4GB','8GB DDR4','144Hz FHD'],      price:145000,old:null,  tags:['hp','gaming'],  badge:'gaming',      img:'https://alwajidlaptops.com/wp-content/uploads/2025/08/HP-Pavilion-Gaming-15-dk0000-Disassembly-4-324x324.jpg' },
+    { id:3,  brand:'Dell',   name:'Precision 7560',             sub:'Core i7 11th · RTX A3000',    specs:['Core i7 11th','RTX A3000 6GB','32GB RAM','NVMe'],      price:190000,old:null,  tags:['dell','gaming'],badge:'workstation', img:'https://alwajidlaptops.com/wp-content/uploads/2018/08/3-324x324.jpeg' },
+    { id:4,  brand:'Apple',  name:'MacBook Pro 15.4" i9',       sub:'Core i9 2019 · Retina XDR',   specs:['Core i9','16GB RAM','512GB SSD','15.4" Retina'],       price:155000,old:200000,tags:['apple','sale'], badge:'sale',        img:'https://alwajidlaptops.com/wp-content/uploads/2024/09/bd796976-32b1-4f14-92a4-7cf7f96afdd9-324x324.jpg' },
+    { id:5,  brand:'Apple',  name:'MacBook Air 2015',           sub:'Core i5 · 13.3" Retina',      specs:['Core i5','8GB RAM','256GB SSD','13.3" Retina'],        price:47500, old:null,  tags:['apple'],        badge:'apple',       img:'https://alwajidlaptops.com/wp-content/uploads/2025/05/1-1-324x324.jpg' },
+    { id:6,  brand:'HP',     name:'EliteBook 850 G7',           sub:'Core i5 10th · 15.6" FHD',    specs:['Core i5 10th','8GB DDR4','256GB SSD','15.6" FHD'],     price:95000, old:null,  tags:['hp'],           badge:null,          img:'https://alwajidlaptops.com/wp-content/uploads/2025/05/20240417_154521-324x324.jpg' },
+    { id:7,  brand:'Dell',   name:'Latitude E7270',             sub:'Core i7 6th · Ultra-thin',    specs:['Core i7 6th','8GB DDR4','512GB SSD','12.5" FHD'],      price:43500, old:55000, tags:['dell','sale'],  badge:'sale',        img:'https://alwajidlaptops.com/wp-content/uploads/2020/01/WhatsApp-Image-2020-01-07-at-8.37.54-AM1-324x324.jpeg' },
+    { id:8,  brand:'Lenovo', name:'ThinkPad E550',              sub:'Core i5 5th · Iconic Build',  specs:['Core i5 5th','8GB DDR3','256GB SSD','15.6" FHD'],      price:35000, old:null,  tags:['lenovo'],       badge:null,          img:'https://alwajidlaptops.com/wp-content/uploads/2024/03/olx_image_2016-10-08_20-18-10-324x324.jpg' },
+    { id:9,  brand:'HP',     name:'ZBook 15 G7',                sub:'Core i7 10th · Nvidia 4GB',   specs:['Core i7 10th','Nvidia 4GB','16GB RAM','512GB NVMe'],   price:160000,old:null,  tags:['hp'],           badge:'workstation', img:'https://alwajidlaptops.com/wp-content/uploads/2021/01/1-324x324.jpg' },
+    { id:10, brand:'Dell',   name:'Latitude 7400',              sub:'Core i7 8th · Carbon Fiber',  specs:['Core i7 8th','16GB DDR4','512GB NVMe','14" FHD'],      price:65000, old:86500, tags:['dell','sale'],  badge:'sale',        img:'https://alwajidlaptops.com/wp-content/uploads/2021/01/WhatsApp-Image-2020-11-16-at-11.28.35-AM-324x324.jpeg' },
+    { id:11, brand:'Asus',   name:'TUF FX504GM Gaming',         sub:'Core i5 · GTX 1060 · 120Hz',  specs:['Core i5 8th','GTX 1060 6GB','8GB RAM','120Hz FHD'],    price:115000,old:null,  tags:['gaming'],       badge:'gaming',      img:'https://alwajidlaptops.com/wp-content/uploads/2018/09/WhatsApp-Image-2018-06-22-at-16.19.33-324x324.jpeg' },
+    { id:12, brand:'Dell',   name:'Latitude E5550',             sub:'Core i5 5th · 15.6" Latitude',specs:['Core i5 5th','8GB RAM','256GB SSD','15.6" FHD'],       price:38500, old:null,  tags:['dell'],         badge:null,          img:'https://alwajidlaptops.com/wp-content/uploads/2021/07/WhatsApp-Image-2021-07-01-at-3.06.38-PM-324x324.jpeg' },
+    { id:13, brand:'HP',     name:'EliteBook 845 G8 (Fresh)',   sub:'Ryzen 5 · EliteBook Grade',   specs:['Ryzen 5','11th Gen','8GB DDR4','256GB SSD'],           price:75000, old:85000, tags:['hp','sale'],    badge:'sale',        img:'https://alwajidlaptops.com/wp-content/uploads/2025/02/1-845-g7-324x324.jpg' },
+  ];
+
+  const pkr = n => '₨' + n.toLocaleString('en-PK');
+
+  const BADGES = {
+    sale:        { cls: 'bg-red-500 text-white',      txt: 'Sale'        },
+    gaming:      { cls: 'bg-lime-500 text-white',     txt: 'Gaming'      },
+    apple:       { cls: 'bg-zinc-800 text-white',     txt: 'MacBook'     },
+    workstation: { cls: 'bg-indigo-600 text-white',   txt: 'Workstation' },
+  };
+
+  let activeFilter = 'all', visible = 8;
+
+  const buildCard = p => {
+    const b     = p.badge ? BADGES[p.badge] : null;
+    const badge = b ? `<span class="absolute top-3 left-3 z-10 text-[10px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-full ${b.cls}">${b.txt}</span>` : '';
+    const oldP  = p.old  ? `<p class="text-xs text-apple-t5 line-through">${pkr(p.old)}</p>` : '';
+    const priceColor = p.old ? 'text-red-500' : 'text-apple-t1';
+    const specs = p.specs.map(s => `<span class="text-[11px] font-medium bg-apple-bg border border-apple-linel text-apple-t3 px-2 py-0.5 rounded-md">${s}</span>`).join('');
+
+    return `
+      <article class="pcard group bg-white border border-apple-linel rounded-3xl overflow-hidden cursor-pointer shadow-card hover:shadow-hover hover:-translate-y-1.5 transition-all duration-300 hover:border-blue-200"
+        onclick="openInq('${p.name.replace(/'/g,"\\'")}','${p.specs.join(' · ')}','${p.name.replace(/'/g,"\\'")}')">
+        <div class="relative overflow-hidden bg-apple-bg" style="aspect-ratio:4/3">
+          ${badge}
+          <button class="wish-btn absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/85 backdrop-blur border border-black/8 flex items-center justify-center text-apple-t3 hover:text-red-500 transition-colors"
+            onclick="event.stopPropagation();toast('♡ Saved!')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </button>
+          <img class="pcard-img w-full h-full object-cover"
+            src="${p.img}" alt="${p.name}"
+            onerror="this.parentElement.style.background='#f5f5f7';this.remove()"
+            loading="lazy" />
+        </div>
+        <div class="p-5">
+          <p class="text-[10px] font-bold tracking-widest uppercase text-apple-t5 mb-1">${p.brand}</p>
+          <h3 class="text-base font-bold text-apple-t1 tracking-tight leading-snug mb-1">${p.name}</h3>
+          <p class="text-xs text-apple-t3 mb-3">${p.sub}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">${specs}</div>
+          <div class="flex items-end justify-between pt-3.5 border-t border-apple-linel">
+            <div>${oldP}<p class="text-xl font-bold tracking-tight ${priceColor}">${pkr(p.price)}</p></div>
+            <button class="w-9 h-9 rounded-full bg-apple-t1 hover:bg-apple-blue flex items-center justify-center text-white transition-colors flex-shrink-0"
+              onclick="event.stopPropagation();openInq('${p.name.replace(/'/g,"\\'")}','${p.specs.join(' · ')}','${p.name.replace(/'/g,"\\'")}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>`;
+  };
+
+  const renderProds = () => {
+    const q  = (document.getElementById('srch')?.value || '').toLowerCase();
+    const grid = document.getElementById('pGrid');
+    const more = document.getElementById('pMore');
+    const filtered = PRODS.filter(p => {
+      const tm = activeFilter === 'all' ? true : activeFilter === 'sale' ? p.tags.includes('sale') : p.tags.includes(activeFilter);
+      const qm = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.specs.some(s => s.toLowerCase().includes(q));
+      return tm && qm;
+    });
+    const slice = filtered.slice(0, visible);
+    grid.innerHTML = slice.length
+      ? slice.map(buildCard).join('')
+      : `<p class="col-span-full text-center text-apple-t4 py-20 text-base">No products found. Try a different filter.</p>`;
+    if (more) more.style.display = filtered.length > visible ? 'block' : 'none';
+    lucide.createIcons();
+  };
+
+  const setFilter = (f, btn) => {
+    activeFilter = f; visible = 8;
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+    btn.classList.add('on');
+    renderProds();
+  };
+
+  const loadMore = () => { visible += 4; renderProds(); };
+
+  // ── INQUIRY DRAWER ─────────────────────────────────────────────
+  const openInq = (name, specsStr, wa) => {
+    document.getElementById('inq-name').textContent = name;
+    const sc = document.getElementById('inq-specs');
+    sc.innerHTML = specsStr.split('·').map(s =>
+      `<span class="text-xs font-medium bg-apple-bg border border-apple-linel text-apple-t3 px-3 py-1 rounded-full">${s.trim()}</span>`
+    ).join('');
+    document.getElementById('inq-wa').href = `https://wa.me/923022694820?text=Inquiry: ${encodeURIComponent(wa)}`;
+    document.getElementById('inq-overlay').classList.add('open');
+    document.getElementById('inq-drawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+  };
+
+  const closeInq = () => {
+    document.getElementById('inq-overlay').classList.remove('open');
+    document.getElementById('inq-drawer').classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  // ── MOBILE MENU ────────────────────────────────────────────────
+  const toggleMob = () => {
+    const m = document.getElementById('mob-menu');
+    const o = document.getElementById('mob-overlay');
+    const open = m.classList.contains('open');
+    m.classList.toggle('open', !open);
+    o.classList.toggle('open', !open);
+    document.body.style.overflow = open ? '' : 'hidden';
+  };
+
+  const closeMob = () => {
+    document.getElementById('mob-menu').classList.remove('open');
+    document.getElementById('mob-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  // ── MARQUEE ─────────────────────────────────────────────────────
+  const mqItems = ['A-Grade Laptops','Fresh Imports','Warranty Included','Free After-Sale Support','CCTV Installation','Bulk Orders Welcome','Repairs & Upgrades','More Wala Chowk · Sahiwal'];
+  const track = document.getElementById('mq-track');
+  if (track) {
+    track.innerHTML = [...mqItems, ...mqItems].map(i =>
+      `<span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-white/80">
+        ${i}<span class="inline-block w-1 h-1 rounded-full bg-white/40"></span>
+      </span>`
+    ).join('');
+  }
+
+  // ── FAQ ────────────────────────────────────────────────────────
+  const toggleFaq = btn => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+    lucide.createIcons();
+  };
+
+  // ── SCROLL REVEAL ──────────────────────────────────────────────
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ── BACK TO TOP ────────────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('btt').classList.toggle('show', scrollY > 500);
+  }, { passive: true });
+
+  // ── ESCAPE KEY ─────────────────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeInq(); closeMob(); }
+  });
+
+  // ── TOAST ──────────────────────────────────────────────────────
+  let toastTimer;
+  const toast = msg => {
+    const el = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  };
+
+  // ── CONFETTI ───────────────────────────────────────────────────
+  const confetti = e => {
+    const colors = ['#0071e3','#34d399','#fbbf24','#f87171','#a78bfa','#fff'];
+    const cx = e?.clientX ?? innerWidth/2, cy = e?.clientY ?? innerHeight/2;
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      const s = Math.random() * 8 + 5;
+      p.className = 'cp';
+      Object.assign(p.style, {
+        left: `${cx + (Math.random()-.5)*110}px`, top: `${cy}px`,
+        width: `${s}px`, height: `${s}px`,
+        background: colors[Math.floor(Math.random()*colors.length)],
+        borderRadius: Math.random() > .5 ? '50%' : '2px',
+        animationDuration: `${Math.random()*1.1+.7}s`,
+        animationDelay: `${Math.random()*.25}s`,
+      });
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 2000);
+    }
+  };
+
+  // ── INIT ───────────────────────────────────────────────────────
+  renderProds();
+  lucide.createIcons();
+  </script>
+
+</body>
+</html>echo "# SohailComputers" >> README.md
